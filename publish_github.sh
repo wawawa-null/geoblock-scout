@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Публикация машинных списков geoblock-scout (doh.txt / dns.txt / meta.json)
-# в отдельный репозиторий geoblock-scout-data.
+# в ветку main репозитория geoblock-scout-data (код живёт в develop).
 # Использование: bash publish_github.sh
 # Требует: SSH-ключ ${GEOSCOUT_DEPLOY_KEY:-$HOME/.ssh/geoscout_deploy} добавлен
 # в репозиторий как Deploy key с правом записи.
@@ -24,6 +24,9 @@ cd "$SRC"
 cp out/doh.txt out/dns.txt out/meta.json "$DST/"
 
 cd "$DST"
+# списки всегда коммитятся в main; код разработки — в develop
+git checkout -q main
+git pull -q --ff-only origin main 2>/dev/null || true
 git add -A
 if git diff --cached --quiet; then
   echo "no changes"
