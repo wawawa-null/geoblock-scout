@@ -1,0 +1,9 @@
+# Plain IPv4 smart-DNS candidates (UDP:53).  Verified from the RU vantage by
+# `publish`: a server is published only if its A records (its own SNI-proxy IPs)
+# actually open every target service over HTTPS.
+ips = [
+  "153.80.200.170",   # pereval
+  "95.85.240.254",    # wlrus
+  "138.124.254.134",  # wlrus secondary
+  "178.18.158.197",   # bezmezhau (RU)
+]

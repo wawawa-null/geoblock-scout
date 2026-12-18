@@ -1,0 +1,310 @@
+# Catalog of DNS endpoints to probe: DoH (kind="doh"), DoT (kind="dot"),
+# DoQ (kind="doq", needs `q`), plain DNS (kind="udp").
+# state=smart  -> answers chatgpt/claude with the IP of its own SNI proxy (bypass works)
+# state=plain  -> returns the real CDN address (no bypass, honest resolver)
+# state=fake   -> ISP stub pool (8.6.112.x / 8.47.69.x), i.e. the answer was forged
+# state=dead   -> no answer
+
+# --- big public resolvers -------------------------------------------------
+[[endpoints]]
+id = "dns-google"
+kind = "doh"
+target = "https://dns.google/dns-query"
+
+[[endpoints]]
+id = "dns-cloudflare"
+kind = "doh"
+target = "https://cloudflare-dns.com/dns-query"
+
+[[endpoints]]
+id = "cf-dns"
+kind = "doh"
+target = "https://dns.cloudflare.com/dns-query"
+
+[[endpoints]]
+id = "cf-family"
+kind = "doh"
+target = "https://family.cloudflare-dns.com/dns-query"
+
+[[endpoints]]
+id = "quad9"
+kind = "doh"
+target = "https://dns.quad9.net/dns-query"
+
+[[endpoints]]
+id = "quad9-11"
+kind = "doh"
+target = "https://dns11.quad9.net/dns-query"
+
+[[endpoints]]
+id = "adguard-doh"
+kind = "doh"
+target = "https://dns.adguard-dns.com/dns-query"
+
+[[endpoints]]
+id = "adguard-unfiltered"
+kind = "doh"
+target = "https://unfiltered.adguard-dns.com/dns-query"
+
+[[endpoints]]
+id = "nextdns"
+kind = "doh"
+target = "https://dns.nextdns.io"
+
+[[endpoints]]
+id = "controld"
+kind = "doh"
+target = "https://freedns.controld.com/p0"
+
+[[endpoints]]
+id = "opendns"
+kind = "doh"
+target = "https://doh.opendns.com/dns-query"
+
+[[endpoints]]
+id = "dns-sb"
+kind = "doh"
+target = "https://doh.dns.sb/dns-query"
+
+[[endpoints]]
+id = "mullvad-doh"
+kind = "doh"
+target = "https://dns.mullvad.net/dns-query"
+
+[[endpoints]]
+id = "dnsforge"
+kind = "doh"
+target = "https://dnsforge.de/dns-query"
+
+[[endpoints]]
+id = "libredns"
+kind = "doh"
+target = "https://doh.libredns.gr/dns-query"
+
+[[endpoints]]
+id = "njalla"
+kind = "doh"
+target = "https://dns.njal.la/dns-query"
+
+[[endpoints]]
+id = "tiarap"
+kind = "doh"
+target = "https://doh.tiar.app/dns-query"
+
+[[endpoints]]
+id = "blahdns"
+kind = "doh"
+target = "https://blahdns.com/dns-query"
+
+[[endpoints]]
+id = "cznic"
+kind = "doh"
+target = "https://odvr.nic.cz/doh"
+
+[[endpoints]]
+id = "yandex-doh"
+kind = "doh"
+target = "https://common.dot.dns.yandex.net/dns-query"
+
+# --- DoT ----------------------------------------------------------------
+[[endpoints]]
+id = "dot-google"
+kind = "dot"
+target = "dns.google"
+
+[[endpoints]]
+id = "dot-cloudflare"
+kind = "dot"
+target = "one.one.one.one"
+
+[[endpoints]]
+id = "dot-quad9"
+kind = "dot"
+target = "dns.quad9.net"
+
+[[endpoints]]
+id = "dot-adguard"
+kind = "dot"
+target = "dns.adguard-dns.com"
+
+[[endpoints]]
+id = "dot-opendns"
+kind = "dot"
+target = "dns.opendns.com"
+
+[[endpoints]]
+id = "dot-mullvad"
+kind = "dot"
+target = "doh.mullvad.net"
+
+[[endpoints]]
+id = "dot-dns-sb"
+kind = "dot"
+target = "dot.sb"
+
+[[endpoints]]
+id = "dot-controld"
+kind = "dot"
+target = "p0.freedns.controld.com"
+
+[[endpoints]]
+id = "dot-yandex"
+kind = "dot"
+target = "common.dot.dns.yandex.net"
+
+[[endpoints]]
+id = "dot-google-ip"
+kind = "dot"
+target = "8.8.8.8"
+
+[[endpoints]]
+id = "dot-google-4"
+kind = "dot"
+target = "8.8.4.4"
+
+[[endpoints]]
+id = "dot-cf-ip"
+kind = "dot"
+target = "1.1.1.1"
+
+[[endpoints]]
+id = "dot-cf-ip2"
+kind = "dot"
+target = "1.0.0.1"
+
+[[endpoints]]
+id = "dot-quad9-ip"
+kind = "dot"
+target = "9.9.9.9"
+
+[[endpoints]]
+id = "dot-quad9-11"
+kind = "dot"
+target = "dns11.quad9.net"
+
+[[endpoints]]
+id = "dot-nextdns"
+kind = "dot"
+target = "dns.nextdns.io"
+
+[[endpoints]]
+id = "dot-adguard-classic"
+kind = "dot"
+target = "dns.adguard.com"
+
+[[endpoints]]
+id = "dot-xbox"
+kind = "dot"
+target = "xbox-dns.ru"
+
+[[endpoints]]
+id = "dot-geohide"
+kind = "dot"
+target = "dns.geohide.ru"
+
+# --- DoQ (needs `q`) ----------------------------------------------------
+[[endpoints]]
+id = "quic-adguard"
+kind = "doq"
+target = "dns.adguard-dns.com"
+
+[[endpoints]]
+id = "quic-geohide"
+kind = "doq"
+target = "dns.geohide.ru"
+
+# --- RU smart-DNS services (bypass mode) --------------------------------
+[[endpoints]]
+id = "wlrus"
+kind = "doh"
+target = "https://dns.wlrus.cfd/dns-query"
+note = "smart-dns; proxy 191.217.212.117 (NL)"
+
+[[endpoints]]
+id = "zapret"
+kind = "doh"
+target = "https://dns.zapret.moe/dns-query"
+note = "smart-dns; ingress only from RU"
+
+[[endpoints]]
+id = "geohide-us"
+kind = "doh"
+target = "https://us.geohide.ru/dns-query"
+note = "smart-dns; US pool 192.255.159.240/241, 107.175.76.134, 192.3.233.253"
+
+[[endpoints]]
+id = "geohide-ru"
+kind = "doh"
+target = "https://geohide.ru/dns-query"
+note = "smart-dns; RU node, DoH on 444"
+
+[[endpoints]]
+id = "geohide-444"
+kind = "doh"
+target = "https://dns.geohide.ru:444/dns-query"
+note = "smart-dns; DoH on :444"
+
+[[endpoints]]
+id = "magicdns"
+kind = "doh"
+target = "https://dns.magicdns.ru/dns-query"
+note = "smart-dns; 15/16 domains, exits FI/DE"
+
+[[endpoints]]
+id = "bezmezhau"
+kind = "doh"
+target = "https://dns.bezmezhau.com/dns-query"
+note = "smart-dns; exit NL"
+
+[[endpoints]]
+id = "pereval"
+kind = "doh"
+target = "https://free.pereval.top/dns-query"
+note = "smart-dns; exit US"
+
+[[endpoints]]
+id = "dagami"
+kind = "doh"
+target = "https://dns.dagami.ru/dns-query"
+note = "smart-dns; US exit, flaky nodes"
+
+[[endpoints]]
+id = "dns-ai-cf"
+kind = "doh"
+target = "https://cf.dns-ai.ru/dns-query"
+note = "smart-dns; exits DE/NL"
+
+[[endpoints]]
+id = "dns-ai"
+kind = "doh"
+target = "https://dns.dns-ai.ru/dns-query"
+note = "smart-dns; plain host"
+
+[[endpoints]]
+id = "comss"
+kind = "doh"
+target = "https://dns.comss.one/dns-query"
+note = "smart-dns; gave fake 8.6.112.x on 2026-12-12"
+
+[[endpoints]]
+id = "xbox"
+kind = "doh"
+target = "https://xbox-dns.ru/dns-query"
+note = "smart-dns; dead since 2026-12-12 (answers 0.0.0.0)"
+
+[[endpoints]]
+id = "cf-gateway"
+kind = "doh"
+target = "https://5u35p8m9i7.cloudflare-gateway.com/dns-query"
+note = "Cloudflare Gateway instance; answers 179.254.166.174 (malw SNI proxy)"
+
+# --- plain DNS: only for reference, ISP hijacks port 53 here ------------
+[[endpoints]]
+id = "udp-comss-1"
+kind = "udp"
+target = "83.220.169.155"
+
+[[endpoints]]
+id = "udp-comss-2"
+kind = "udp"
+target = "212.109.195.93"

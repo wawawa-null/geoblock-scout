@@ -1,0 +1,138 @@
+# geoblock-scout: DoH resolver pool.
+# `ips` are bootstrap addresses used to reach the DoH endpoint itself (the system
+# DNS of a censored ISP may lie, so never rely on it for these). Empty ips = try
+# system DNS for the DoH host as a last resort.
+
+[defaults]
+control_domain = "example.com"
+
+# smart-only pool: only RU smart-DNS (bypass) resolvers are seeded; general DoH
+# directories cannot bypass a server-side geo-block and are no longer probed.
+# `yandex` is the negative control (must stay honest/poisoned).
+
+[[resolvers]]
+id = "zapret"
+url = "https://dns.zapret.moe/dns-query"
+ips = []
+
+[[resolvers]]
+id = "wlrus"
+url = "https://dns.wlrus.cfd/dns-query"
+ips = []
+
+# Negative control: a Russian resolver that answers the control domain fine but is
+# expected to poison blocked AI domains. It should rank last by consensus agreement.
+[[resolvers]]
+id = "yandex"
+url = "https://dns.yandex.ru/dns-query"
+ips = ["77.88.8.8", "77.88.8.1"]
+
+# --- RU smart-DNS candidates (bypass mode: answer with their own SNI proxy) ------
+# Keep this section growing: `geoscout discover` also scrapes public lists that
+# publish such endpoints, and `publish` keeps only those that really open the
+# target services from a Russian vantage point.
+
+[[resolvers]]
+id = "magicdns"
+url = "https://dns.magicdns.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "geohide"
+url = "https://dns.geohide.ru:444/dns-query"
+ips = []
+
+[[resolvers]]
+id = "geohide-us"
+url = "https://us.geohide.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "pereval"
+url = "https://free.pereval.top/dns-query"
+ips = []
+
+[[resolvers]]
+id = "dagami"
+url = "https://dns.dagami.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "dns-ai"
+url = "https://dns.dns-ai.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "dns-ai-cf"
+url = "https://cf.dns-ai.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "comss"
+url = "https://dns.comss.one/dns-query"
+ips = []
+
+[[resolvers]]
+id = "bezmezhau"
+url = "https://dns.bezmezhau.com/dns-query"
+ips = []
+
+[[resolvers]]
+id = "cf-gateway"
+url = "https://5u35p8m9i7.cloudflare-gateway.com/dns-query"
+ips = []
+
+[[resolvers]]
+id = "cf-gateway-ys39"
+url = "https://ys39tfku2v.cloudflare-gateway.com/dns-query"
+ips = []
+
+[[resolvers]]
+id = "malw"
+url = "https://dns.malw.link/dns-query"
+ips = []
+
+[[resolvers]]
+id = "astracat"
+url = "https://dns.astracat.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "xbox"
+url = "https://xbox-dns.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "mafioznik"
+url = "https://dns.mafioznik.xyz/dns-query"
+ips = []
+
+[[resolvers]]
+id = "webshift"
+url = "https://dns.webshiftvpn.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "lunemi"
+url = "https://lunemi.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "bezmezhau-sync"
+url = "https://sync.bezmezhau.com/dns-query"
+ips = []
+
+[[resolvers]]
+id = "dagami-luma"
+url = "https://luma.dagami.ru/dns-query"
+ips = []
+
+[[resolvers]]
+id = "comss-one"
+url = "https://router.comss.one/dns-query"
+ips = []
+
+[[resolvers]]
+id = "tamaev-gifts"
+url = "https://dns.tamaev-gifts.xyz/dns-query"
+ips = []

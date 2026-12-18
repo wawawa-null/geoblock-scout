@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geoblock-scout"
+version = "0.1.0"
+description = "Find working DoH resolvers and real service IPs, and verify AI services end-to-end from a censored network."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["doh", "dns", "censorship", "geoblock", "resolvers"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: Name Service (DNS)",
+  "Topic :: System :: Networking",
+]
+
+[project.scripts]
+geoscout = "geoscout.cli:main"
+
+[tool.setuptools]
+packages = ["geoscout"]

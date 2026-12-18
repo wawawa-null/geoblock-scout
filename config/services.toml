@@ -1,0 +1,171 @@
+# geoblock-scout: target AI services and their probe paths.
+# Each probe: DNS (via DoH) -> TCP:443 -> TLS with SNI=domain -> GET path with Host: domain.
+# Rules are matched in order; the first match wins. See geoscout/services.py:classify().
+
+[defaults]
+# Bodies that prove an explicit country/region restriction.
+geo_body = [
+  "unsupported_country",
+  "unsupported country",
+  "country, region, or territory",
+  "User location is not supported",
+  "not available in your country",
+  "not available in your region",
+  "is not available in your country",
+  "isn't available in your country",
+  "is not available in your region",
+  "not supported in your country",
+  "not available in your location",
+  "not available in this region",
+  "service is not available in",
+  "currently unavailable in your region",
+  "does not support your region",
+  "ACCESS_DENIED",
+]
+
+# Bodies that prove a bot-protection wall (Cloudflare, Akamai, PerimeterX...).
+challenge_body = [
+  "Just a moment",
+  "Attention Required",
+  "Enable JavaScript and cookies to continue",
+  "challenge-platform",
+  "cf-chl-",
+  "px-captcha",
+]
+
+[[services]]
+id = "openai-api"
+name = "OpenAI API"
+domain = "api.openai.com"
+path = "/v1/models"
+
+  [[services.rules]]
+  status = [401]
+  body_contains = ["Missing bearer authentication"]
+  verdict = "ok_auth"
+  note = "OpenAI API auth layer reached (no key sent)"
+
+  [[services.rules]]
+  status = [403]
+  body_contains = ["unsupported_country", "country, region, or territory"]
+  verdict = "geo_block"
+  note = "OpenAI geo restriction"
+
+[[services]]
+id = "chatgpt"
+name = "ChatGPT web"
+domain = "chatgpt.com"
+path = "/"
+
+[[services]]
+id = "anthropic-api"
+name = "Anthropic API"
+domain = "api.anthropic.com"
+path = "/v1/models"
+
+  [[services.rules]]
+  status = [401]
+  body_contains = ["x-api-key", "authentication_error", "invalid x-api-key"]
+  verdict = "ok_auth"
+  note = "Anthropic API auth layer reached (no key sent)"
+
+[[services]]
+id = "claude"
+name = "Claude web"
+domain = "claude.ai"
+path = "/"
+
+[[services]]
+id = "gemini-api"
+name = "Google Gemini API"
+domain = "generativelanguage.googleapis.com"
+path = "/v1beta/models"
+
+  [[services.rules]]
+  status = [403]
+  body_contains = ["PERMISSION_DENIED"]
+  verdict = "ok_auth"
+  note = "Gemini API reached; project/key required"
+
+  [[services.rules]]
+  status = [400]
+  body_contains = ["User location is not supported", "FAILED_PRECONDITION"]
+  verdict = "geo_block"
+  note = "Gemini API geo restriction"
+
+[[services]]
+id = "gemini-web"
+name = "Gemini web"
+domain = "gemini.google.com"
+path = "/"
+
+[[services]]
+id = "grok-api"
+name = "xAI Grok API"
+domain = "api.x.ai"
+path = "/v1/models"
+
+  [[services.rules]]
+  status = [401]
+  body_contains = ["no-credentials", "unauthenticated"]
+  verdict = "ok_auth"
+  note = "xAI API auth layer reached (no key sent)"
+
+[[services]]
+id = "grok-web"
+name = "Grok web"
+domain = "grok.com"
+path = "/"
+
+[[services]]
+id = "copilot"
+name = "Microsoft Copilot"
+domain = "copilot.microsoft.com"
+path = "/"
+
+[[services]]
+id = "perplexity"
+name = "Perplexity"
+domain = "www.perplexity.ai"
+path = "/"
+
+[[services]]
+id = "midjourney"
+name = "Midjourney"
+domain = "www.midjourney.com"
+path = "/"
+
+[[services]]
+id = "suno"
+name = "Suno"
+domain = "suno.com"
+path = "/"
+
+[[services]]
+id = "elevenlabs-api"
+name = "ElevenLabs API"
+domain = "api.elevenlabs.io"
+path = "/v1/user"
+
+  [[services.rules]]
+  status = [401]
+  verdict = "ok_auth"
+  note = "ElevenLabs API auth layer reached (no key sent)"
+
+[[services]]
+id = "characterai"
+name = "Character.AI"
+domain = "character.ai"
+path = "/"
+
+[[services]]
+id = "poe"
+name = "Poe"
+domain = "poe.com"
+path = "/"
+
+[[services]]
+id = "cursor"
+name = "Cursor"
+domain = "cursor.com"
+path = "/"

@@ -1,0 +1,8 @@
+# geoblock-scout doh v1
+# generated_at=2026-12-18T14:32:17+0500 count=6
+https://dns.webshiftvpn.ru/dns-query
+https://dns.wlrus.cfd/dns-query
+https://free.pereval.top/dns-query
+https://lunemi.ru/dns-query
+https://dns.magicdns.ru/dns-query
+https://sync.bezmezhau.com/dns-query
