@@ -27,6 +27,20 @@ cd "$DST"
 # списки всегда коммитятся в main; код разработки — в develop
 git checkout -q main
 git pull -q --ff-only origin main 2>/dev/null || true
+
+# Пуш только при изменении СОСТАВА списков: заголовок с generated_at меняется
+# каждый прогон, но если набор адресов/URL тот же — не коммитим и не пушим.
+TMP_OLD="$(mktemp -d)"
+trap 'rm -rf "$TMP_OLD"' EXIT
+git show origin/main:doh.txt > "$TMP_OLD/doh.txt" 2>/dev/null || : > "$TMP_OLD/doh.txt"
+git show origin/main:dns.txt > "$TMP_OLD/dns.txt" 2>/dev/null || : > "$TMP_OLD/dns.txt"
+same_set() { diff <(grep -v '^#' "$1" | sed '/^[[:space:]]*$/d' | sort) <(grep -v '^#' "$2" | sed '/^[[:space:]]*$/d' | sort) >/dev/null; }
+if same_set "$TMP_OLD/doh.txt" "doh.txt" && same_set "$TMP_OLD/dns.txt" "dns.txt"; then
+  echo "состав не изменился — без пуша"
+  git checkout -q -- doh.txt dns.txt meta.json 2>/dev/null || true
+  exit 0
+fi
+
 git add -A
 if git diff --cached --quiet; then
   echo "no changes"
