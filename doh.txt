@@ -1,11 +1,7 @@
 # geoblock-scout doh v1
-# generated_at=2026-12-30T01:39:45+0500 count=9
-https://dns.webshiftvpn.ru/dns-query
-https://dns.geohide.ru:444/dns-query
-https://sync.bezmezhau.com/dns-query
-https://dns.magicdns.ru/dns-query
-https://cf.dns-ai.ru/dns-query
-https://dns.wlrus.cfd/dns-query
-https://free.pereval.top/dns-query
+# generated_at=2026-12-30T04:15:07+0500 count=5
 https://luma.dagami.ru/dns-query
+https://dns.webshiftvpn.ru/dns-query
+https://sync.bezmezhau.com/dns-query
 https://dns.dagami.ru/dns-query
+https://free.pereval.top/dns-query
