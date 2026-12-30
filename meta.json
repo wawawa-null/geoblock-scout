@@ -1,19 +1,19 @@
 {
  "schema": "geoblock-scout-v1",
  "version": 1,
- "generated_at": "2026-12-30T04:15:07+0500",
+ "generated_at": "2026-12-30T06:39:30+0500",
  "ttl_hours": 12,
  "doh_file": "doh.txt",
- "doh_count": 5,
- "doh_bytes": 246,
- "doh_sha256": "182182189bae4ea517f280e55b743bc5de968a9ddb0b8155640d443465c6fe81",
+ "doh_count": 8,
+ "doh_bytes": 361,
+ "doh_sha256": "5a549429ed1d2dd10bdaefcf21826bd3a9371206f107ee152c97881a64d3b516",
  "dns_file": "dns.txt",
- "dns_count": 4,
- "dns_bytes": 132,
- "dns_sha256": "9536a3aa1961af5351858eab50824ad4699e02374be17897faedaf5bf11b9c30",
+ "dns_count": 1,
+ "dns_bytes": 87,
+ "dns_sha256": "39ecff2d26992ebb4a4502465421f0f48b7559e4943e3b38c869ed74987fc7d3",
  "mode": "bypass",
  "bypass_candidates": 19,
- "bypass_ok": 5,
+ "bypass_ok": 8,
  "bypass_plain_candidates": 4,
- "bypass_plain_ok": 4
+ "bypass_plain_ok": 1
 }
