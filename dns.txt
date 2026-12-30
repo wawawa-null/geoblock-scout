@@ -1,3 +1,5 @@
 # geoblock-scout dns v1
-# generated_at=2026-12-30T17:26:38+0500 count=1
+# generated_at=2026-12-30T19:53:36+0500 count=3
+153.80.200.170
 178.18.158.197
+95.85.240.254
